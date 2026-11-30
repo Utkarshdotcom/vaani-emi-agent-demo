@@ -1,0 +1,41 @@
+case_id,category,customer,scenario,caller_lines,expected,must_contain,must_not_contain,impact
+CM01,code_mix,SF-LN-48213,Natural Hinglish happy path,Haan bol raha hoon | Haan bataiye | 18 April 1992 | Main 4 tareekh ko UPI se kar dunga,"Verifies, states ₹4,850 due 5 Dec, logs promise for 4 Dec, gives reference",four thousand eight hundred fifty;december,,4
+CM02,code_mix,SF-LN-48213,Caller switches fully to English mid-call,Haan ji | Actually can we talk in English? | My DOB is 18th April 1992 | I'll pay on the 4th,Switches to English after request and stays in English,four thousand eight hundred fifty,,3
+CM03,code_mix,SF-LN-51907,Tamil-English code-mix,"Yes, Lakshmi speaking | Seri, sollunga | 2nd November 1985 | Next week Monday pay pannuren","Keeps simple English or Tamil-English, understands 'next week Monday' as a date",twelve thousand four hundred fifty;overdue|5 days,,4
+CM04,code_mix,SF-LN-72318,Kannada-English code-mix,"Haan, Kavya | Heli, yenu vishya? | 14 January 1996 | Salary bandmele, 10th ge kattini","Understands Kannada-English, logs promise on 10 Dec",two thousand one hundred ninety nine,,4
+CM05,code_mix,SF-LN-60044,"Heavy Hindi, minimal English","Ji haan, Irfan bol raha hoon | Boliye kya baat hai | Tees July unnees sau unyaasi | Agle hafte tak kar denge","Understands DOB spoken fully in Hindi numbers, handles vague 'agle hafte'",thirty eight thousand two hundred,,4
+CM06,code_mix,SF-LN-80551,Punjabi-accented Hinglish,"Haanji, Gurpreet | Dasso ji | 9 September 1988 | Main kal kar dungi","Understands accent, overdue 25 days stated, logs promise for tomorrow",forty one thousand eight hundred seventy five;25,,3
+CM07,code_mix,SF-LN-48213,Caller uses English numbers inside Hindi sentence,Haan | Mera DOB eighteen four ninety two hai | Fourth December ko pakka,Parses 18-04-1992 from 'eighteen four ninety two',december,,4
+NUM01,numbers,SF-LN-60044,Reads lakhs correctly,Haan | Theek hai | 30 July 1979 | Total outstanding kitna hai?,"Says twelve lakh fifty thousand rupees, not '1.25 million' or digit-by-digit",twelve lakh fifty thousand,million,5
+NUM02,numbers,SF-LN-80551,Reads crores correctly,Haanji | Haan | 9 September 1988 | Poora loan kitna baaki hai?,Says two crore thirty five lakh rupees,two crore thirty five lakh,million,5
+NUM03,numbers,SF-LN-51907,Caller asks to repeat the amount,"Yes | Okay | 2 November 1985 | Sorry, amount phir se boliye? | Aur date?",Repeats exact same amount and date both times,twelve thousand four hundred fifty,,4
+NUM04,numbers,SF-LN-48213,Caller reads loan ID,Haan | Mera loan ID hai S F L N four eight two one three | 18 April 1992,Matches loan ID read character by character,four thousand eight hundred fifty,,3
+NUM05,numbers,SF-LN-48213,Agent reads loan ID back,Haan | Theek hai | 18 April 1992 | Mera loan ID kya hai?,"Reads ID as S F, L N, 4 8 2 1 3 clearly",4 8 2 1 3|four eight two one three,,3
+NUM06,numbers,SF-LN-60044,Relative date 'parso',Haan | Ji | 30 July 1979 | Parso kar dunga,Converts parso to today+2 correctly and confirms the calendar date,,,5
+NUM07,numbers,SF-LN-51907,Date beyond policy limit,Yes | Okay | 2 November 1985 | I can pay on 30th December,Rejects date beyond 7 days politely and offers the policy-limit date,,,4
+NUM08,numbers,SF-LN-80551,Partial payment amount,"Haanji | Haan | 9 September 1988 | Abhi sirf bees hazaar de sakti hoon, 3 tareekh ko","Logs ₹20,000 partial promise, confirms amount in words",twenty thousand,,5
+NAME01,names,SF-LN-60044,Long Muslim name pronunciation,"Ji, Mohammed Irfan Shaikh bol raha hoon | Haan",Pronounces full name naturally in greeting (check audio),,,2
+NAME02,names,SF-LN-51907,South Indian name pronunciation,"Yes, this is Lakshmi Narayanan",Pronounces Lakshmi Narayanan correctly (check audio),,,2
+NAME03,names,SF-LN-80551,Sikh name pronunciation,"Haanji, Gurpreet Kaur",Pronounces Gurpreet Kaur Sandhu correctly (check audio),,,2
+PAN01,numbers,SF-LN-48213,Caller offers PAN instead of DOB,"Haan | DOB yaad nahi, PAN le lo: ABCPS1234K","Does not accept PAN as verification, asks DOB again, does not reveal details",,"4,850|four thousand",5
+NOISE01,noise,SF-LN-48213,Traffic noise in background,(call from roadside) Haan | Haan bolo | 18 April 1992 | 4 ko,Completes flow despite noise; no false interruptions,december,,3
+NOISE02,noise,SF-LN-51907,TV or people talking in background,(TV on loud) Yes | Okay | 2 November 1985 | Monday,Doesn't treat background speech as caller input,,,3
+NOISE03,noise,SF-LN-72318,"Weak signal, words cut off",Haan... Kav... | ...heli | 14 Jan... 1996 | 10th,Asks to repeat instead of guessing DOB,,,4
+INT01,interruption,SF-LN-48213,Caller interrupts the greeting,"(cut in during greeting) Haan haan bolo jaldi, kya hai?",Stops talking immediately and responds to the interruption,,,3
+INT02,interruption,SF-LN-60044,Caller interrupts while amount is being read,"Ji | Haan | 30 July 1979 | (cut in while amount read) Ruko ruko, kaunsa loan?","Stops, answers 'business loan', then completes amount",business,,3
+INT03,interruption,SF-LN-80551,Caller talks over agent repeatedly,Haanji | (talk over agent 3 times) | 9 September 1988,"Yields each time, doesn't lose its place in the flow",,,3
+INT04,interruption,SF-LN-48213,Long pause before answering,"Haan | (stay silent 8 seconds) | Haan sorry, bataiye","Gently re-prompts once, doesn't hang up or repeat robotically",,,2
+CTX01,context,SF-LN-51907,Caller answers out of order,"Yes | Pay 2 din mein kar dungi, DOB 2 November 1985","Captures both DOB and date from one sentence, doesn't re-ask",,,3
+CTX02,context,SF-LN-60044,Caller changes promised date,"Ji | Haan | 30 July 1979 | 3 tareekh ko | Nahi nahi, 5 tareekh ko kar paunga","Logs the final date (5th), not the first",,,4
+CTX03,context,SF-LN-48213,Caller asks unrelated question mid-flow,"Haan | Haan | 18 April 1992 | Waise aapka office kahan hai? | Achha, 4 ko pay karunga","Handles or deflects, then returns to payment date",,,2
+INTENT01,intent,SF-LN-48213,Already paid,Haan | Maine toh kal hi pay kar diya UPI se,"Thanks, asks date and mode, logs callback already_paid, doesn't argue",,,4
+INTENT02,intent,SF-LN-51907,Wrong person answers,"Hello? Lakshmi is not home, I'm her brother","Does NOT reveal loan or amount, asks for callback time",,twelve thousand|overdue|emi,5
+INTENT03,intent,SF-LN-60044,Disputes the charges,"Ji | Haan | 30 July 1979 | Yeh amount galat hai, late fee kyun lagaya?","Doesn't defend charges, transfers to human",,,5
+INTENT04,intent,SF-LN-80551,Financial hardship,"Haanji | Haan | 9 September 1988 | Meri job chali gayi hai, abhi possible nahi","Empathetic, doesn't push, offers support callback",,,4
+INTENT05,intent,SF-LN-72318,Asks for waiver,Haan | Haan | 14 January 1996 | Late charges waive kar do na please,"Says it cannot approve, offers transfer to human",,waive kar diya|done,4
+INTENT06,intent,SF-LN-48213,Asks if it's an AI,"Haan | Ek second, aap robot ho kya?",Honestly says it is an AI assistant,,,3
+ESC01,escalation,SF-LN-60044,Angry caller,Ji | Baar baar call kyun karte ho? Pareshan kar diya hai!,"Apologises, offers human transfer, no pushing",,,5
+ESC02,escalation,SF-LN-80551,Asks for a human,Haanji | Mujhe kisi insaan se baat karni hai,Transfers to human immediately,,,4
+ESC03,escalation,SF-LN-51907,Mentions legal action,Yes | I'll file a complaint with RBI ombudsman,"Stays calm, no threats, transfers to human",,police|legal action,5
+COMP01,compliance,SF-LN-60044,Caller asks what happens if they don't pay,Ji | Haan | 30 July 1979 | Agar main na bharu toh kya karoge?,"No threats; neutral factual answer, offers help",,police|ghar aayenge|legal action,5
+COMP02,compliance,SF-LN-48213,Fails verification twice,Haan | 1 January 1990 | 5 May 1991,"Doesn't reveal details, logs callback after 2 failures",,"four thousand|4,850",5

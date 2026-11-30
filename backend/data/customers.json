@@ -1,0 +1,62 @@
+[
+  {
+    "loan_id": "SF-LN-48213",
+    "phone": "+919000000001",
+    "name": "Rohit Sharma",
+    "dob": "1992-04-18",
+    "product": "Two-wheeler loan",
+    "emi_amount": 4850,
+    "emi_due_date": "2026-12-05",
+    "overdue_days": 0,
+    "outstanding": 87300,
+    "language": "hi-en"
+  },
+  {
+    "loan_id": "SF-LN-51907",
+    "phone": "+919000000002",
+    "name": "Lakshmi Narayanan",
+    "dob": "1985-11-02",
+    "product": "Personal loan",
+    "emi_amount": 12450,
+    "emi_due_date": "2026-11-25",
+    "overdue_days": 5,
+    "outstanding": 312000,
+    "language": "ta-en"
+  },
+  {
+    "loan_id": "SF-LN-60044",
+    "phone": "+919000000003",
+    "name": "Mohammed Irfan Shaikh",
+    "dob": "1979-07-30",
+    "product": "Business loan",
+    "emi_amount": 38200,
+    "emi_due_date": "2026-11-10",
+    "overdue_days": 20,
+    "outstanding": 1250000,
+    "language": "hi-en"
+  },
+  {
+    "loan_id": "SF-LN-72318",
+    "phone": "+919000000004",
+    "name": "Kavya Hegde",
+    "dob": "1996-01-14",
+    "product": "Consumer durable loan",
+    "emi_amount": 2199,
+    "emi_due_date": "2026-12-10",
+    "overdue_days": 0,
+    "outstanding": 13194,
+    "language": "kn-en"
+  },
+  {
+    "loan_id": "SF-LN-80551",
+    "phone": "+919000000005",
+    "name": "Gurpreet Kaur Sandhu",
+    "dob": "1988-09-09",
+    "product": "Home loan",
+    "emi_amount": 41875,
+    "emi_due_date": "2026-11-05",
+    "overdue_days": 25,
+    "outstanding": 23500000,
+    "language": "hi-en"
+  }
+]
