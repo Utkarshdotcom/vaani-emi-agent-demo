@@ -1,5 +1,7 @@
 # Vaani FDE kit: EMI reminder agent, stress test and connectors
 
+See [DEPLOYMENT_LOG.md](DEPLOYMENT_LOG.md) for what broke during the first deployment and how it was handled
+
 A forward-deployed engineering demo built on [Vaani](https://vaaniresearch.com)'s voice agent platform.
 It shows the three things an FDE does in a lender pilot:
 
