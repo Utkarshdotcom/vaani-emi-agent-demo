@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.db
+call_outcomes.csv
+harness/raw/
+harness/runs.csv
+service-account*.json

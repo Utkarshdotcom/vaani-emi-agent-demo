@@ -117,8 +117,14 @@ def request_callback(req: CallbackRequest):
 
 @app.post("/webhooks/vaani")
 async def vaani_webhook(request: Request, background: BackgroundTasks,
-                        x_webhook_signature: str | None = Header(default=None)):
+                        x_webhook_signature: str | None = Header(default=None),
+                        x_webhook_event: str | None = Header(default=None)):
     raw = await request.body()
+    if x_webhook_event == "webhook_test":
+        # Vaani's "Test Connectivity" button sends an unsigned test event. Acknowledge it,
+        # but never route it, so real events still need a valid signature.
+        log.info("webhook test event received")
+        return {"ok": True, "test": True}
     if not verify(raw, x_webhook_signature, WEBHOOK_SECRET):
         raise HTTPException(status_code=401, detail="bad signature")  # 401 = Vaani won't retry
     payload = json.loads(raw)
